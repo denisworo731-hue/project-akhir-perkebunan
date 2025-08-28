@@ -1,18 +1,19 @@
-// src/App.jsx
-import React from "react";
 import Sidebar from "./components/Sidebar";
+import Header from "./components/Header";
+import Dashboard from "./components/Dashboard";
+import { Table } from "lucide-react";
 
-function App() {
+export default function App() {
   return (
-    <div style={{ display: "flex" }}>
+    <div className="flex h-screen bg-gray-100">
       <Sidebar />
-      <div style={{ padding: "20px", flexGrow: 1 }}>
-        <h1>Halaman Konten</h1>
-        <p>Konten utama ditampilkan di sini.</p>
+      <div className="flex-1 flex flex-col">
+        <Header />
+        <main className="p-6 overflow-auto">
+          <Dashboard />
+        </main>
+          <Table />
       </div>
     </div>
   );
 }
-
-export default App;
-
